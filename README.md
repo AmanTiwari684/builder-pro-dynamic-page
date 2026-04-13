@@ -39,4 +39,4 @@ Icons/Fonts: Google Fonts (Inter)
 Storage: Web Storage API (Local Storage)
 🚀 Live Demo: [Yahan apna Netlify/Vercel ka link paste karein]
 
-📺 Video Walkthrough: [Yahan apni Demo Video ka link paste karein]
+📺 Video Walkthrough: [https://drive.google.com/file/d/1A9Uy6c4pX_9sjNDGqYtUxN2YbPieUX6f/view?usp=sharing]
