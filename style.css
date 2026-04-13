@@ -1,0 +1,80 @@
+:root {
+    --primary: #6366f1;
+    --primary-soft: #eef2ff;
+    --bg-app: #f1f5f9;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+}
+
+.app-container { display: flex; width: 100%; height: 100vh; }
+
+/* Sidebar [cite: 13] */
+.palette {
+    width: 280px;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.logo h2 { font-weight: 800; color: var(--primary); margin-bottom: 30px; letter-spacing: -1px; }
+
+.palette h3 { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+
+.palette button {
+    display: flex; gap: 12px; padding: 14px; cursor: pointer; background: white;
+    border: 1px solid var(--border); border-radius: 12px; font-weight: 500; transition: all 0.2s;
+}
+
+.palette button span { background: var(--bg-app); width: 24px; height: 24px; border-radius: 4px; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+.palette button:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+/* Canvas [cite: 9] */
+.canvas { flex-grow: 1; padding: 60px 20px; overflow-y: auto; scroll-behavior: smooth; }
+
+/* Block & Animations [cite: 26, 27] */
+.block {
+    background: var(--bg-card); padding: 30px; margin: 0 auto 25px auto;
+    border: 1px solid var(--border); border-radius: 20px; position: relative; max-width: 800px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.block:hover { border-color: var(--primary); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+
+/* Inputs [cite: 11] */
+.block input { font-size: 2.2rem; font-weight: 800; width: 100%; border: none; outline: none; color: var(--text-main); }
+
+.block textarea { font-size: 1.1rem; line-height: 1.6; width: 100%; min-height: 100px; border: none; outline: none; resize: none; color: #334155; }
+
+/* Markdown Styling  */
+.markdown-editor { font-family: 'Courier New', monospace; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px dashed var(--border); }
+
+/* Controls [cite: 10] */
+.controls { position: absolute; right: -60px; top: 0; display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity 0.2s; }
+
+.block:hover .controls { opacity: 1; }
+
+.controls button { width: 38px; height: 38px; background: white; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+.controls button:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+.status-indicator { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
+
+.dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
